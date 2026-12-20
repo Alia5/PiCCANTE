@@ -45,6 +45,14 @@ class at {
         return "\rOK\r\r>";
     };
 
+    // ends replies that consist of a value only, those are not followed by an "OK"
+    inline std::string_view end_value() {
+        if (params.line_feed) {
+            return "\r\n>";
+        }
+        return "\r\r>";
+    };
+
     void ATD(const std::string_view cmd);
     void ATZ(const std::string_view cmd);
     void ATI(const std::string_view cmd);

@@ -219,7 +219,7 @@ void at::ATDP(const std::string_view cmd) {
     } else {
         out << proto_map[current_proto];
     }
-    out << end_ok();
+    out << end_value();
 }
 void at::ATVx(const std::string_view cmd) {
     // set variable dlc on or off
@@ -238,15 +238,11 @@ void at::ATAR(const std::string_view cmd) {
     out << end_ok();
 }
 
-void at::ATDESC() { out << emulator::device_desc << end_ok(); }
+void at::ATDESC() { out << emulator::device_desc << end_value(); }
 void at::ATRV() {
     const auto adc_stats = sys::stats::get_adc_stats();
 
-    out << fmt::sprintf("%.1fV", adc_stats.begin()->value);
-    if (params.white_spaces) {
-        out << " ";
-    }
-    out << end_ok();
+    out << fmt::sprintf("%.1fV", adc_stats.begin()->value) << end_value();
 }
 
 void at::handle(const std::string_view command) {
