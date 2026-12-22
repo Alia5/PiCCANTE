@@ -20,7 +20,7 @@ env:
      
 jobs:
     setup:
-      runs-on: ubuntu-latest
+      runs-on: ubuntu-24.04
       name: Setup Build Environment
       steps:
         - name: Checkout code
@@ -54,7 +54,7 @@ jobs:
   
     build:
       needs: setup
-      runs-on: ubuntu-latest
+      runs-on: ubuntu-24.04
       strategy:
         matrix:
           board: [
@@ -102,7 +102,7 @@ jobs:
         - name: Enable corepack and prepare pnpm
           run: |
             corepack enable
-            corepack prepare pnpm@latest --activate
+            corepack prepare pnpm@10 --activate
   
         - name: Configure CMake
           run: |
